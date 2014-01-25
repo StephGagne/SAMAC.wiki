@@ -28,7 +28,7 @@ SAMAC is a pre-defined structure, fit to host airborne cloud measurements and a 
     * [Matplotlib](http://matplotlib.org/users/installing.html) 
     * [Basemap](http://matplotlib.org/basemap/users/installing.html)
     * [h5py](http://www.h5py.org/)
-* SAMAC cannot be used without a populated cloud object. To know how to create a cloud object, read [How to create a SAMAC cloud](?) and [SAMAC structure](?). An example cloud object ExampleCloud.p can be downloaded with this package and loaded using the following commands: 
+* SAMAC cannot be used without a populated cloud object. To know how to create a cloud object, read [How to create a SAMAC cloud](https://github.com/StephGagne/SAMAC/wiki/How-to-create-a-SAMAC-cloud) and [SAMAC structure](https://github.com/StephGagne/SAMAC/wiki/SAMAC-cloud-structure). An example cloud object ExampleCloud.p can be downloaded with this package and loaded using the following commands: 
     * `import pickle`
     * `ExCloud=pickle.load(open("/PATH/ExampleCloud.p","rb"))`
     
@@ -41,7 +41,7 @@ SAMAC is a pre-defined structure, fit to host airborne cloud measurements and a 
 * To call on a method on cloud 'ExCloud', type ExCloud.METHODNAME(options). The final parentheses, even if empty, must be present after the method name, e.g. ExCloud.overview(). 
 * To view the description of a method and its options, type help(ExCloud.METHODNAME). Type 'q' to quit the help mode and return to the IPython shell. 
 * To call on a property on cloud 'ExCloud', type ExCloud.PROPERTYNAME. There are no parentheses after properties. Properties return answers (as do some methods) and it is sometimes useful to have this answer stored in a variable rather than to have it appear on the IPython shell. To store the answer in a variable called 'AnswerVariable', type AnswerVariable=ExCloud.PROPERTYNAME. 
-* A list and description of the methods and properties available, visit [SAMAC methods and properties](?)
+* A list and description of the methods and properties available, visit [SAMAC methods and properties](https://github.com/StephGagne/SAMAC/wiki/SAMAC-Methods-and-Properties)
 
 # How to help improving SAMAC
 You can report bugs using the Issues section (a circled exclamation mark) and open an issue. The same section can be used to suggest improvements, new methods, and so on. 

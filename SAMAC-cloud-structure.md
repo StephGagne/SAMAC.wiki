@@ -20,7 +20,6 @@ For more information on how to create cloud instances can be found [here](https:
 To be able to use SAMAC, the data must be placed in predefined structures. The expression 'populating the structure' used in SAMAC's documentation means putting data in the right format and the right place in this predefined structure. 
  
 # Structure
-***
 ### c.data (2d numpy array or masked array). 
 Main or basic data. Table with time and corresponding data. The position of the aircraft (lon, lat, altitude, speed, etc.). All the data in this section should share the same time stamp. Any other data that shares the same time stamp should be in this section, in the same table. Each quantity is a row vector. 
 ### c.dttl (1d list of strings). 

@@ -15,7 +15,7 @@ See the [SAMAC cloud structure](?) for detail on formats
 
 data, title and units must be passed for the initialization to be successful. 
 'times' can be a dictionary with empty arrays:   
-    times={   
+    times={    
         "abovecloud": np.zeros((0,2)),   
         "belowcloud": np.zeros((0,2)),   
         "cloud": np.zeros((0,2)),   

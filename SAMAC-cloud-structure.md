@@ -111,20 +111,23 @@ Flags reflecting the quality of the LWC profile compared to the adiabatic LWC. G
 
 # Essential titles for SAMAC to work    
 Some titles in c.dttl and c.extrattl must conform to a predefined naming for some of the methods to work properly. Here is a list of predefined titles that must be used for the primary measurements of the types below:    
-*Data measured*      |     *predefined name*     |    *note*   
+
+*Data measured* |  *predefined name*    |  *note*   
 ---------------------|---------------------------|------------------    
-time stamps      |     time                |    must be in ordinal format (number of days since jan 1 of year 1)    
-- altitude              altitude                meters are the recommended units 
-- latitude              latitude                keep the sign according to international standards 
-- longitude             longitude               keep the sign according to international standards 
-- theta D               theta-d 
-- theta Q               theta-q 
-- theta E               theta-e 
-- temperature           temperature 
-- relative humidity     RH                      Python is a case-sensitive language 
-- pressure              Pressure 
-- liquid water content  LWC 
-- wind speed            windspeed 
-- wind direction        winddir 
-- updraft velocity      udvel 
-- true air speed        *TAS*                   must have the sequence TAS in its name 
+time stamps      |     time                |    must be in ordinal format (number of days since Jan 1 of year 1)    
+altitude|  altitude |   meters are the recommended units 
+latitude   |   latitude |   keep the sign according to international standards 
+longitude  |  longitude  | keep the sign according to international standards 
+theta D | theta-d |    
+theta Q   |  theta-q |   
+theta E  |  theta-e |    
+temperature | temperature |    
+relative humidity  |   RH   |     
+pressure   |  Pressure |   
+liquid water content  |  LWC  |   
+wind speed   |  windspeed |  
+wind direction | winddir |   
+updraft velocity | udvel  |    
+true air speed  |  \*TAS\*   |  must have the sequence TAS in its name 
+
+\* note that python is a case-sensitive programming language

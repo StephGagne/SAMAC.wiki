@@ -238,3 +238,8 @@ Calculates the turbulence average over 20 km or more in a horizontal enough leg 
 ### angles: 
 Calculates the vertical angle of the aircraft (or other real or hypothetical aerial vehicle) based on TAS (true air speed) and altitude change. It also calculates the horizontal angle of the aircraft based on the longitude and latitude change. **Returns a list** with: time, vertical angle, horizontal angle (with one point less than the original time stamp in c.data). Note that altitude and TAS are both expected to be found with the basic aircraft data (c.data). 
         
+
+
+***
+
+Return [Home](https://github.com/StephGagne/SAMAC/wiki)

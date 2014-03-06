@@ -23,17 +23,18 @@ SAMAC is a pre-defined structure, fit to host airborne cloud measurements and a 
 * Download the suite of code files at https://github.com/StephGagne/SAMAC using the "download zip" button and save them in the directory of your choice. 
 * If not already installed, install Python [here](http://www.python.org/download/). Linux users can install using the Synaptic Software Manager. 
 * The use of IPython is recommended and the software has only been tested under IPython. It can be downloaded [here](http://ipython.org/)
-* Some more Python modules must also be installed: 
+* Some more Python modules must also be installed.       
+    Note that one can also use [Enthought Canopy](https://www.enthought.com/downloads/) to manage the Python packages. 
     * [Scipy and NumPy](http://www.scipy.org/install.html)
     * [Matplotlib](http://matplotlib.org/users/installing.html) 
     * [Basemap](http://matplotlib.org/basemap/users/installing.html)
-    * [h5py](http://www.h5py.org/)
+    * [h5py](http://www.h5py.org/)    
 * SAMAC cannot be used without a populated cloud object. To know how to create a cloud object, read [How to create a SAMAC cloud](https://github.com/StephGagne/SAMAC/wiki/How-to-create-a-SAMAC-cloud) and [SAMAC structure](https://github.com/StephGagne/SAMAC/wiki/SAMAC-cloud-structure). An example cloud object ExampleCloud.p can be downloaded with this package and loaded using the following commands: 
     * `import pickle`
     * `ExCloud=pickle.load(open("/PATH/ExampleCloud.p","rb"))`
     
 # Running SAMAC
-* Open an IPython shell in the same directory the suite of code file has been downloaded to. 
+* Open an IPython shell in the same directory the suite of code files has been downloaded to. 
 * Note that although IPython runs in the directory of the software program, the data itself does not need to be in this directory. 
 * Load the example cloud using pickle, or some of your own saved cloud instances. 
     * `import pickle; `
@@ -44,5 +45,5 @@ SAMAC is a pre-defined structure, fit to host airborne cloud measurements and a 
 * A list and description of the methods and properties available, visit [SAMAC methods and properties](https://github.com/StephGagne/SAMAC/wiki/SAMAC-Methods-and-Properties)
 
 # How to help improving SAMAC
-You can report bugs using the Issues section (a circled exclamation mark) and open an issue. The same section can be used to suggest improvements, new methods, and so on. 
+You can report bugs using the [Issues](https://github.com/StephGagne/SAMAC/issues) section (circled exclamation mark on the right hand menu) and open an issue. The same section can be used to suggest improvements, new methods, and so on. 
 To actively contribute to the project (code new methods, modify existing ones, etc.), fork the repository and make your changes. Once your changes are made and tested, you may send a pull request to have your code merged with the original/main branch of SAMAC for the benefit of all users. 

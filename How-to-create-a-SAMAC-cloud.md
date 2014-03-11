@@ -33,6 +33,8 @@ There are several possible ways to populate the cloud instance's structure. Most
 2. Filling in the structure manually (once the cloud instance is created). 
 3. Using methods (once the cloud instance is created). 
 
+An example of creation of a SAMAC cloud from data files can be found [here](https://github.com/StephGagne/SAMAC/wiki/Example:-Creating-and-Populating-a-SAMAC-Cloud).
+
 ## 1- Using SAMAC's companion loading software. 
     
 A data loading software is published along with SAMAC (Read_CreateClouds.py with CloudDataSorter.py) that guides the user through locating the most important data and conforming their titles to SAMAC's requirements, preparing the basic aircraft data and size distributions to fit SAMAC's structure, initializing the cloud instance (there is no need to call Cloud.Cloud), fill the c.desc structure, and save the source files' path and name. 

@@ -25,6 +25,8 @@ We need to take the data (the numbers) and format it as a numpy masked array.
 for l in lines[2:]:        # the data starts on the 3rd line, in Python, that is from line 2 (0,1,2).
     df.append(map(float,l.strip().split(',')))
 data=np.ma.array(df)    # formatting the data as a masked array</pre></code>    
+We could have also used [numpy.loadtxt](http://docs.scipy.org/doc/numpy/reference/generated/numpy.loadtxt.html) as `df=np.loadtxt('BasicAircraftData.dat',skiprows=2,delimiter=',')`, which will load the data as floats into a numpy array, skip 2 rows of header, and use commas as delimiters. This function saves the trouble of using map, strip and split.   
+  
 Now we will create an empty Times of Manoeuvres box as a dictionary.
 <pre><code>times={
 "abovecloud": np.zeros((0,2)),

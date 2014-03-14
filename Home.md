@@ -46,4 +46,4 @@ SAMAC is a pre-defined structure, fit to host airborne cloud measurements and a 
 
 # How to help improving SAMAC
 You can report bugs using the [Issues](https://github.com/StephGagne/SAMAC/issues) section (circled exclamation mark on the right hand menu) and open an issue. The same section can be used to suggest improvements, new methods, and so on. 
-To actively contribute to the project (code new methods, modify existing ones, etc.), fork the repository and make your changes. Once your changes are made and tested, you may send a pull request to have your code merged with the original/main branch of SAMAC for the benefit of all users. 
+To actively contribute to the project (code new methods, modify existing ones, etc.), [fork](https://help.github.com/articles/fork-a-repo) the repository and make your changes. Once your changes are made and tested, you may send a pull request to have your code merged with the original/main branch of SAMAC for the benefit of all users. 

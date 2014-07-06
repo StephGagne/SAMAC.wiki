@@ -28,7 +28,8 @@ SAMAC is a pre-defined structure, fit to host airborne cloud measurements and a 
     * [Scipy and NumPy](http://www.scipy.org/install.html)
     * [Matplotlib](http://matplotlib.org/users/installing.html) 
     * [Basemap](http://matplotlib.org/basemap/users/installing.html)
-    * [h5py](http://www.h5py.org/)    
+    * [h5py](http://www.h5py.org/)   
+    * xlrd
 * SAMAC cannot be used without a populated cloud object. To know how to create a cloud object, read [How to create a SAMAC cloud](https://github.com/StephGagne/SAMAC/wiki/How-to-create-a-SAMAC-cloud) and [SAMAC structure](https://github.com/StephGagne/SAMAC/wiki/SAMAC-cloud-structure). An example cloud object ExampleCloud.p can be downloaded with this package and loaded using the following commands: 
     * `import pickle`
     * `ExCloud=pickle.load(open("/PATH/ExampleCloud.p","rb"))`

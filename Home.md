@@ -1,6 +1,6 @@
 **SAMAC**: Software for Airborne Measurements of Aerosol and Clouds 
 
-SAMAC was created between 2011 and 2015 to facilitate processing a large number of aircraft-measured clouds and compare them with each other, and compare different algorithms. It is written in Python.
+SAMAC was created between 2011 and 2015 to facilitate processing a large number of aircraft-measured clouds compare them with each other, and compare different algorithms. It is written in Python.
 
 
 ***

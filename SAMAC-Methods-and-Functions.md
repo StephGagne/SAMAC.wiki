@@ -170,6 +170,7 @@ This method returns information on the chosen parameter from c.dttl or c.extratt
 * H\["delta"\]: difference of parameter between the bottom and the top; 
 * H\["slope"\]: delta (difference between cloud top and base) divided by the mean thickness; 
 * H\["units"\]: units of the parameter. Fully handles the extradata module (note that altitude must be in the basic data at c.data).      
+
 **Options**: 
 * param: title of the investigated quantity as found in c.dttl or c.extrattl. 
 

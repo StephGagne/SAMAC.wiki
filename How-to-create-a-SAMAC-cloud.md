@@ -56,8 +56,7 @@ A user can also fill the structure manually following the formats described in [
 Some methods in SAMAC have for purpose to alter the cloud instance's content. These methods are listed here: 
 * add2basic: adding general data (to c.data or to c.extradata depending on the time stamp).
 * describe: giving qualitative descriptives to the cloud 
-* addsizedistxl: adding a size distribution from an excel file 
-* addsizedist: adding a size distribution from a text file 
+* addsd: adding a size distribution from a file 
 * defheight: lower and upper estimates for cloud base and top height 
 * defBGheight: best guesses for cloud base and top height 
 * lwcflag: quality flags of LWC profiles compared to adiabatic LWC 

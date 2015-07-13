@@ -200,7 +200,7 @@ Calculates the liquid water path from a cloud's vertical profiles. **Returns an 
 ### thickness(c) 
 Calculates the max and min cloud thickness (in meters) based on c.props\["height"\] (lower and upper estimate for cloud base and cloud top). The method defheight must be run at least once on the object for this property to work. **Returns a dictionary** with c.thickness\["min"\] and c.thickness\["max"\]. This returns estimates based on the 4-point method only (defheight). 
 
-### cinfo(param)(c) 
+### cinfo(c, param) 
 Returns information on a parameter param (string corresponding to a c.dttl) in the cloud (same units as in data). Note that the parameter is averaged over the entire cloud time at the altitude required (bottom, top or in-cloud). This is different from using CloudObj.vpinfo(param) which gives information on vertical profiles only. **Returns a dictionary**: 
 * c.tempinfo\["bottom"\]: parameter at the cloud base; 
 * c.tempinfo\["top"\]: parameter at the cloud top; 

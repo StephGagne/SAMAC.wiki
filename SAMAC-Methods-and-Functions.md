@@ -1,16 +1,16 @@
 # Introduction   
-Methods and properties are the core of SAMAC. Methods and properties are routines designed to handle cloud objects as defined [here](https://github.com/StephGagne/SAMAC/wiki/SAMAC-cloud-structure). Here we describe what each method does, and how to use the options. We use 'c' as a generic cloud instance to simplify the text. 
+Methods and function are the core of SAMAC. Methods and functions are routines designed to handle cloud objects as defined [here](https://github.com/StephGagne/SAMAC/wiki/SAMAC-cloud-structure). Here we describe what each method or function does, and how to use their options. We use 'c' as a generic cloud instance to simplify the text. 
 
 # Calling & Options 
 
-Calling a method or a property means that a user is commanding the program to use a routine, either a method or a property. To call a method, a user must first write the cloud instance's name (in our case, we call it 'c') followed by a dot and the method or property name. To call a property on an instance, a user would type `c.propertyname`. To call a method on an instance, a user would type `c.methodname()`. There may be a need to define options inside the parentheses (see next paragraph), but even if options are not needed, calls on methods always must be followed by parentheses. To store the answers of a method or property in a variable, say 'R', a user would type `R=c.methodname()` or `R=c.propertyname`. 
+Calling a method or a function means that a user is commanding the program to use a routine. To call a method, a user must first write the cloud instance's name (in our case, we call it 'c') followed by a dot and the method with open/closed parentheses. To call a method on an instance, a user would type `c.methodname()`. There may be a need to define options inside the parentheses (see paragraph below), but even if options are not needed, calls on methods always must be followed by parentheses. To store the answers of a method or property in a variable, say 'R', a user would type `R=c.methodname()`. To use a function, provided the samac package was imported `import samac`, one would write `samac.funcname(c,options)`.
 
-Methods often have options. Options are input variables that can be changed by the user upon calling the method: `c.methodname(option1,option2)`.    
-When options have defaults, there is no need to define them in the method call if the default suits the user. For example, if option1 has a default that is okay for the user and option2 doesn't have a default, or does not suit the user, the call can be: `c.methodname(option2=something)`.    
+Methods and functions often have options. Options are input variables that can be changed by the user upon calling the method/function: `c.methodname(option1,option2)` and `samac.funcname(c,option1,option2)`.    
+When options have defaults, there is no need to define them in the method/function call if the default suits the user. For example, if option1 has a default that is okay for the user and option2 doesn't have a default, or does not suit the user, the call can be: `c.methodname(option2=something)`.    
 When an option does not have a default, its value must be specified. When it does have a default, users can either accept the default by not including the option in the call (as in the example above), or change the options:    
 `c.methodname(option1=somethingelse, option2=something)`. 
 
-In some methods, input variables are required, these have no default and the input should be in the specified format. 
+In some methods/functions, input variables are required, these have no default and the input should be in the specified format. 
 
 # Methods   
 
@@ -21,11 +21,32 @@ This method is used to add data to the basic aircraft data if the new data comes
 * newttl: list of titles for the data in newdata (length = number of rows in newdata). Note that the title for time in c.extrattl should be 'time'; in c.dttl it should be 'time1' or something different from 'time'!   
 * newunit: list of units for the data in newdata (length = number of rows in newdata). Time must be in ordinal format (number of days since Jan 1st of year 1 \[1 January of year 1 at noon is 1.5\]).    
 
-### addsizedist() 
-This method is used to add a size distribution to a cloud instance 'c'. The added size distribution will be found appended to c.sd. The data source must be a text format file (e.g. txt or dat). Use addsizedistxl for Excel spreadsheets handling. This guides the user in loading the source file and goes through the process of defining every dictionary entry for a size distribution (see [SAMAC structure](https://github.com/StephGagne/SAMAC/wiki/SAMAC-cloud-structure) for details). 
+### addsd() 
+This method is used to add a size distribution to a cloud instance 'c'. The added size distribution will be found appended to c.sd. The data source must be a text format file (e.g. txt or dat) or an excel file (xls, xlsx). This guides the user in loading the source file and goes through the process of defining every dictionary entry for a size distribution (see [SAMAC structure](https://github.com/StephGagne/SAMAC/wiki/SAMAC-cloud-structure) for details). Note that this function replace the old methods addsizedist and addsizedistxl.
 
-### addsizedistxl() 
-This method is used to add a size distribution to a cloud instance 'c'. The added size distribution will be found appended to c.sd. The data source must come from an Excel spreadsheet. Use addsizedist for text formats handling. This guides the user in loading the source file and goes through the process of defining every dictionary entry for a size distribution (see [SAMAC structure](https://github.com/StephGagne/SAMAC/wiki/SAMAC-cloud-structure) for details). 
+### defBGheight() 
+Interactive method. Sets up or clears and resets the best guess for cloud base and top. The user is asked to click twice per vertical profile: at the bottom and at the top. The answers is stored in a list under c.props\["BGheight"\] with one 2X1 array per vertical profile/list item. If you need to add a profile, we recommend you insert a space in the list, which can then be overwritten without touching the other entries. 
+
+### defheight() 
+Interactive method. Sets up or clears and resets the lower and upper estimates for cloud base and top. The user is asked to click 4 times per vertical profile: twice at the bottom and twice at the top. The answers are stored in a list under c.props\["height"\] with one 4X1 array per vertical profile. If you need to add a profile, we recommend you insert a space in the list, which can then be overwritten without touching the other entries. 
+    
+### describe() 
+This method is used to enter the description of a cloud if it is used for the first time, otherwise to change previous entries or add a new one. Entries can also be added or modified manually by simply (re)defining c.desc\["keyname"\]. 
+
+### lwcflag(base) 
+Interactive method. This method asks the users the rate the LWC profiles according to their quality and features. All vertical scans are evaluated the first time, after which one can edit a particular scan. The answers are stored under c.props\["lwcflags"\] in a list (one 1d array with flags per scan).    
+**Option**: 
+* base: controls the method to evaluate the cloud base. Default is base='bg' for best guess (defBGheight) cloud base. Other possibility is base='4point': to use the lowest estimate of the 4-point method (defheihgt). 
+
+### MaskData() 
+Interactive method. This method is used to mask points that are measurement errors or that should be removed from the analysis for any reason. The extradata module is fully handled. 
+ 
+### timechange(Rtime) 
+This method is used to change one of the manoeuvre time frames in c.times. The user will be asked to choose the manoeuvre type and number that need to be modified, added or deleted.    
+**Options**: 
+* Rtime: makes the plots display readable times (HH:MM). Default is OFF (=None), everything else activates Rtime. 
+        
+# Functions
 
 ### avCDNC(abovesize, uppersize, inst, scan) 
 This method returns the average cloud droplet concentration in a vertical profile weighted according to the LWC. The total concentration is integrated as a function of altitude, weighted with LWC and then divided by the liquid water path. \[int(total conc * lwc * dalt) / int(lwc*dalt)\] The units are the same as the units in the size distribution.    
@@ -50,15 +71,6 @@ This method returns a list of dictionaries (one per vertical manoeuvre) that inc
 * R\[0\]\["areaindex"\]: nonzero if the aircraft is in the area of the 0th (first) vertical profile and within 0.0075 degrees radius (includes all manoeuvres). Same length as the time stamp. 
 * R\[0\]\["times"\]: times when the aircraft was below the 0th (first) vertical profile. 
 
-### defBGheight() 
-Interactive method. Sets up or clears and resets the best guess for cloud base and top. The user is asked to click twice per vertical profile: at the bottom and at the top. The answers is stored in a list under c.props\["BGheight"\] with one 2X1 array per vertical profile/list item. If you need to add a profile, we recommend you insert a space in the list, which can then be overwritten without touching the other entries. 
-
-### defheight() 
-Interactive method. Sets up or clears and resets the lower and upper estimates for cloud base and top. The user is asked to click 4 times per vertical profile: twice at the bottom and twice at the top. The answers are stored in a list under c.props\["height"\] with one 4X1 array per vertical profile. If you need to add a profile, we recommend you insert a space in the list, which can then be overwritten without touching the other entries. 
-    
-### describe() 
-This method is used to enter the description of a cloud if it is used for the first time, otherwise to change previous entries or add a new one. Entries can also be added or modified manually by simply (re)defining c.desc\["keyname"\]. 
-
 ### effrad(inst, bindist) 
 This method returns the effective diameter or radius (depending on what the size bins are) for a given instrument for the entire cloud period. The diameter/radius has the same units as the instrument's units (usually micrometers).     
 **Options**: 
@@ -78,11 +90,6 @@ This method plots the LWC & Altitude, Na (aerosols) & Nd (droplets), Temperature
 * interact: interactive mode ON (=1) or OFF (=0). Default is OFF (=None) 
 * Rtime: makes the plots display readable times (HH:MM). Default is OFF (=None), everything else activates Rtime. 
 
-### lwcflag(base) 
-Interactive method. This method asks the users the rate the LWC profiles according to their quality and features. All vertical scans are evaluated the first time, after which one can edit a particular scan. The answers are stored under c.props\["lwcflags"\] in a list (one 1d array with flags per scan).    
-**Option**: 
-* base: controls the method to evaluate the cloud base. Default is base='bg' for best guess (defBGheight) cloud base. Other possibility is base='4point': to use the lowest estimate of the 4-point method (defheihgt). 
-
 ### adlwc(base) 
 Calculates the adiabatic LWC based on the temperature and pressure for each vertical profile. It returns the altitude and the adiabatic LWC in a list of 2d arrays, one array for each vertical profile. The 0th profile has the first position in the list c.adlwc\[0\]. Altitude is in the first row c.adlwc\[0\]\[0\], and adiabatic lwc in the second c.adlwc\[0\]\[1\].     
 **Option**: 
@@ -93,9 +100,6 @@ This method plots the trajectory of the aircraft during the whole cloud period o
 **Options**: 
 * interact: interactive mode. When the interactive mode is off, users must close the figure before they can use the IPython shell again. The figure can be kept open when the interactive mode is on. Default is ON (=1), 0 for OFF mode. 
 
-### MaskData() 
-Interactive method. This method is used to mask points that are measurement errors or that should be removed from the analysis for any reason. The extradata module is fully handled. 
- 
 ### overview(interact, Rtime) 
 This method plots the cloud altitude, latitude, longitude, particle concentration, droplet concentration, liquid water content and precipitation drop concentration as a function of time for the whole cloud period. When using the interactive mode, the user can magnify or offset the data, and use zooms. The extradata module is fully handled.     
 **Options**: 
@@ -139,11 +143,6 @@ This method tells whether precipitation in cloud (horicloud + verticloud) was ob
 **Options**: 
 * abovesize: size above which a droplet counts as precipitations. Default is 100. 
 
-### timechange(Rtime) 
-This method is used to change one of the manoeuvre time frames in c.times. The user will be asked to choose the manoeuvre type and number that need to be modified, added or deleted.    
-**Options**: 
-* Rtime: makes the plots display readable times (HH:MM). Default is OFF (=None), everything else activates Rtime. 
-        
 ### totalprecip(abovesize, scan, filler) 
 This method returns the integrated (with respect to altitude) amount of precipitation drops (number) in a vertical profile. A 2d instrument is used. Units are the same as the instrument's concentration X units of altitude.     
 **Options**: 
@@ -194,33 +193,21 @@ This method writes out the content of the cloud in a string representation. This
 * fName: Name of the file where the cloud will be saved. Default saves with name SAMAC_Cloud_date_time. 
 * fdir: directory in which the file will be saved. 
  
-# Properties
-
 ### lwp: 
 Calculates the liquid water path from a cloud's vertical profiles. **Returns an array** with the liquid water paths. One LWP is returned for each vertical profile in a 2d array (number of profiles X 1). The 0th (first) profile is accessed with c.lwp\[0\]\[0\], 1st (second) with c.lwp\[1\]\[0\], and so on. This property handles the LWC being in the extradata module. 
 
 ### thickness: 
 Calculates the max and min cloud thickness (in meters) based on c.props\["height"\] (lower and upper estimate for cloud base and cloud top). The method defheight must be run at least once on the object for this property to work. **Returns a dictionary** with c.thickness\["min"\] and c.thickness\["max"\]. This returns estimates based on the 4-point method only (defheight). 
 
-### tempinfo: 
-Returns information on the temperature in the cloud (same units as in data). Note that the temperature is averaged over the entire cloud time at the altitude required (bottom, top or in-cloud). This is different from using CloudObj.vpinfo(temperature) which gives information on vertical profiles only. **Returns a dictionary**: 
-* c.tempinfo\["bottom"\]: temperature at the cloud base; 
-* c.tempinfo\["top"\]: temperature at the cloud top; 
-* c.tempinfo\["mean"\]: mean temperature through the cloud (in cloud); 
-* c.tempinfo\["median"\]: median temperature through the cloud (in cloud); 
-* c.tempinfo\["stdev"\]: standard deviation of the temperature through the cloud (in cloud); 
-* c.tempinfo\["delta"\]: difference of temperature between the bottom and the top; 
+### cinfo(param): 
+Returns information on a parameter param (string corresponding to a c.dttl) in the cloud (same units as in data). Note that the parameter is averaged over the entire cloud time at the altitude required (bottom, top or in-cloud). This is different from using CloudObj.vpinfo(param) which gives information on vertical profiles only. **Returns a dictionary**: 
+* c.tempinfo\["bottom"\]: parameter at the cloud base; 
+* c.tempinfo\["top"\]: parameter at the cloud top; 
+* c.tempinfo\["mean"\]: mean parameter value through the cloud (in cloud); 
+* c.tempinfo\["median"\]: median parameter value through the cloud (in cloud); 
+* c.tempinfo\["stdev"\]: standard deviation of the parameter through the cloud (in cloud); 
+* c.tempinfo\["delta"\]: difference of value of the parameter between the bottom and the top; 
 * c.tempinfo\["slope"\]: delta divided by the mean thickness. 
-
-### presinfo: 
-Returns information on the pressure (same units as in data) in the cloud. Note that the temperature is averaged over the entire cloud time at the altitude required (bottom, top or in-cloud). This is different from using CloudObj.vpinfo(pressure) which gives information on vertical profiles only. **Returns a dictionary**: 
-* c.presinfo\["bottom"\]: pressure at the cloud base; 
-* c.presinfo\["top"\]: pressure at the cloud top; 
-* c.presinfo\["mean"\]: mean pressure through the cloud; 
-* c.presinfo\["median"\]: median pressure through the cloud; 
-* c.presinfo\["stdev"\]: standard deviation of the pressure through the cloud; 
-* c.presinfo\["delta"\]: difference of pressure between the bottom and the top; 
-* c.presinfo\["slope"\]: delta divided by the mean thickness. 
 
 ### precipblwTF: 
 Tells whether precipitation was observed below cloud during the entire cloud measurement: true or false for >100 & >200 microns. **Returns a dictionary**: c.precipblwTF\["100"\] for precipitation >100 microns, and c.precipblwTF\["200"\] for precipitation >200 microns. 
@@ -236,8 +223,7 @@ Calculates the turbulence average over 20 km or more in a horizontal enough leg 
 * c.turbhrz\["BlwCloudStretches"\]: List with one item for each stretch level enough during at least 20 km below cloud (N, first=0). Each item contains an array with the indexes corresponding to the stretch used to calculate the corresponding turbulence value. turbhrz handles the extradata module for updraft velocity. 
 
 ### angles: 
-Calculates the vertical angle of the aircraft (or other real or hypothetical aerial vehicle) based on TAS (true air speed) and altitude change. It also calculates the horizontal angle of the aircraft based on the longitude and latitude change. **Returns a list** with: time, vertical angle, horizontal angle (with one point less than the original time stamp in c.data). Note that altitude and TAS are both expected to be found with the basic aircraft data (c.data). 
-        
+Calculates the vertical angle of the aircraft (or other real or hypothetical aerial vehicle) based on TAS (true air speed) and altitude change. It also calculates the horizontal angle of the aircraft based on the longitude and latitude change. **Returns a list** with: time, vertical angle, horizontal angle (with one point less than the original time stamp in c.data). Note that altitude and TAS are both expected to be found with the basic aircraft data (c.data).      
 
 
 ***

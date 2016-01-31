@@ -21,7 +21,7 @@ SAMAC is a pre-defined structure, fit to host airborne cloud measurements and a 
 
 # Before using SAMAC 
 * Download the suite of code files at https://github.com/StephGagne/SAMAC using the "download zip" button and save them in the directory of your choice. 
-* If not already installed, install Python [here](http://www.python.org/download/). Linux users can install using the Synaptic Software Manager. 
+* If not already installed, install Python 2.7 [here](http://www.python.org/download/). Linux users can install using the Synaptic Software Manager. 
 * The use of IPython is recommended and the software has only been tested under IPython. It can be downloaded [here](http://ipython.org/)
 * Some more Python modules must also be installed.       
     Note that one can also use [Anaconda](http://continuum.io/downloads) or [Enthought Canopy](https://www.enthought.com/downloads/) to manage the Python packages. 
